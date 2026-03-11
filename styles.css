@@ -1,0 +1,246 @@
+/* ─────────────────────────────────────────
+   Stella NkwochaMd – Psychiatric Nursing Portal
+   Shared Stylesheet (styles.css)
+───────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #f0ede8;
+    --card-bg: #ffffff;
+    --text-dark: #1a1a2e;
+    --text-mid: #4a4a6a;
+    --text-light: #8a8aaa;
+    --accent: #3d6b8f;
+    --accent-dark: #2a4f6e;
+    --accent-glow: rgba(61, 107, 143, 0.15);
+    --border: #ddd8f0;
+    --input-bg: #f7f6fb;
+    --shadow: 0 8px 40px rgba(30, 30, 60, 0.10);
+    --radius: 14px;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(61, 107, 143, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(120, 90, 160, 0.07) 0%, transparent 60%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dark);
+}
+
+/* ── Page Wrapper ── */
+.page-wrapper {
+    width: 100%;
+    max-width: 460px;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Brand ── */
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.brand-icon {
+    font-size: 28px;
+    color: var(--accent);
+    line-height: 1;
+    animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.brand-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    letter-spacing: 0.02em;
+    color: var(--text-dark);
+}
+
+.brand-sub {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+}
+
+/* ── Card ── */
+.card {
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 40px 36px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--text-dark);
+    line-height: 1.2;
+}
+
+.card-subtitle {
+    font-size: 14px;
+    color: var(--text-mid);
+    margin-top: -12px;
+    line-height: 1.5;
+}
+
+/* ── Form Elements ── */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-mid);
+    letter-spacing: 0.04em;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 11px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text-dark);
+    background: var(--input-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: var(--text-light);
+}
+
+input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    background: #fff;
+}
+
+/* ── Submit Button ── */
+.btn-submit {
+    width: 100%;
+    padding: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    margin-top: 4px;
+}
+
+.btn-submit:hover {
+    background: var(--accent-dark);
+    box-shadow: 0 4px 18px rgba(61, 107, 143, 0.30);
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+/* ── Switch Link ── */
+.switch-link {
+    font-size: 13px;
+    color: var(--text-mid);
+    text-align: center;
+}
+
+.switch-link a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.switch-link a:hover {
+    border-color: var(--accent);
+}
+
+/* ── Footer ── */
+.page-footer {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 0.06em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+    .card {
+        padding: 30px 22px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
